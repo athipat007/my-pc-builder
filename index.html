@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iHAVE-CLONE | จัดสเปกคอมพิวเตอร์</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <h1 class="logo">iHAVE-<span style="color:#ff4d4d;">Computer</span></h1>
+            <a href="admin.html" class="admin-link"><i class="fas fa-user-shield"></i> ระบบ Admin</a>
+        </div>
+    </header>
+
+    <div class="promo-banner">
+        <marquee id="promo-text">หิว</marquee>
+    </div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <div class="price-summary-box">
+                    <small>ยอดรวมทั้งหมด</small>
+                    <h2 id="total-price">฿ 0.00</h2>
+                </div>
+
+                <button onclick="clearBuild()" class="clear-all-btn">
+                    <i class="fas fa-trash-alt"></i> ล้างข้อมูลทั้งหมด
+                </button>
+
+                <div class="category-header"><i class="fas fa-list"></i> อุปกรณ์ที่เลือก</div>
+                
+                <div id="category-list"></div>
+
+                <button onclick="printQuotation()" class="print-btn-green">
+                    <i class="fas fa-print"></i> พิมพ์ใบสรุปราคา
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="category-title-bar">
+                <h2 id="current-category-title">ซีพียู (CPU)</h2>
+            </div>
+            <div id="product-display" class="product-grid"></div>
+        </main>
+    </div>
+
+    <div id="custom-alert" class="custom-alert-overlay">
+        <div class="custom-alert-box">
+            <i id="alert-icon" class="fas fa-exclamation-circle"></i>
+            <h3 style="margin-top:10px;">แจ้งเตือน</h3>
+            <p id="alert-message"></p>
+            <button onclick="closeAlert()">ตกลง</button>
+        </div>
+    </div>
+
+    <div id="print-only-section" class="print-only">
+    <div class="print-header">
+        <h2>iHAVE-<span style="color:#ff4d4d;">CLONE</span></h2>
+        <p>ใบสรุปรายการจัดสเปกคอมพิวเตอร์</p>
+    </div>
+    <table class="print-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>รายละเอียดสินค้า</th>
+                <th>ราคาต่อหน่วย</th>
+                <th>จำนวน</th>
+                <th>ราคารวม</th>
+            </tr>
+        </thead>
+        <tbody id="print-items-list">
+            </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" style="text-align:right;"><b>ยอดรวมทั้งหมด:</b></td>
+                <td id="print-total-price">฿ 0.00</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
